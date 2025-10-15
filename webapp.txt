@@ -1,0 +1,50 @@
+import React, { useState, useEffect } from "react";
+
+function ResponsiveStudentInfo() {
+  const [isMobile, setIsMobile] = useState(window.innerWidth < 768);
+
+  useEffect(() => {
+    const handleResize = () => {
+      setIsMobile(window.innerWidth < 768);
+    };
+
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
+  }, []);
+
+  const student = {
+    name: "Amrutha",
+    course: "B.Tech CSE",
+    email: "amrutha@example.com",
+  };
+
+  const containerStyle = {
+    display: "flex",
+    flexDirection: isMobile ? "column" : "row",
+    alignItems: "center",
+    justifyContent: "center",
+    gap: "15px",
+    padding: "20px",
+    border: "2px solid #ccc",
+    borderRadius: "10px",
+    maxWidth: "500px",
+    margin: "auto",
+    backgroundColor: "#f9f9f9",
+  };
+
+  const itemStyle = {
+    padding: "10px",
+    fontSize: "16px",
+    fontWeight: "500",
+  };
+
+  return (
+    <div style={containerStyle}>
+      <div style={itemStyle}><strong>Name:</strong> {student.name}</div>
+      <div style={itemStyle}><strong>Course:</strong> {student.course}</div>
+      <div style={itemStyle}><strong>Email:</strong> {student.email}</div>
+    </div>
+  );
+}
+
+export default ResponsiveStudentInfo;
